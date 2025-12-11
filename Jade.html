@@ -1,0 +1,2172 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brown v. Board of Education 学习平台</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f8fafc;
+            color: #333;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            display: flex;
+            min-height: 100vh;
+        }
+        
+        /* 左侧导航栏 - 变窄 */
+        .sidebar {
+            width: 220px;
+            background-color: #ffffff;
+            box-shadow: 2px 0 10px rgba(0, 0, 0, 0.05);
+            padding: 20px 15px;
+            z-index: 10;
+            flex-shrink: 0;
+            border-right: 1px solid #e1e8f0;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .logo {
+            text-align: center;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #e1e8f0;
+            cursor: pointer;
+        }
+        
+        .logo h2 {
+            color: #2c3e50;
+            font-size: 18px;
+            margin-bottom: 5px;
+        }
+        
+        .logo p {
+            color: #7f8c8d;
+            font-size: 12px;
+        }
+        
+        .nav-section {
+            margin-bottom: 25px;
+            flex-grow: 1;
+        }
+        
+        .nav-section h3 {
+            color: #3498db;
+            font-size: 15px;
+            margin-bottom: 12px;
+            padding-bottom: 6px;
+            border-bottom: 2px solid #e8f4fc;
+        }
+        
+        .nav-item {
+            display: block;
+            padding: 10px 12px;
+            margin-bottom: 6px;
+            color: #2c3e50;
+            text-decoration: none;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            background-color: #f8fafc;
+            border-left: 4px solid transparent;
+            font-size: 14px;
+        }
+        
+        .nav-item:hover {
+            background-color: #e8f4fc;
+            border-left: 4px solid #3498db;
+            transform: translateX(3px);
+        }
+        
+        .nav-item.active {
+            background-color: #e8f4fc;
+            border-left: 4px solid #3498db;
+            color: #2980b9;
+            font-weight: 600;
+        }
+        
+        .resources-section {
+            margin-top: auto;
+            border-top: 1px solid #e1e8f0;
+            padding-top: 15px;
+        }
+        
+        /* 右侧内容区域 - 变宽 */
+        .main-content {
+            flex: 1;
+            padding: 25px 35px;
+            overflow-y: auto;
+            max-height: 100vh;
+            position: relative;
+            background-color: #f8fafc;
+        }
+        
+        /* 首页内容 */
+        #home-content {
+            padding: 0;
+        }
+        
+        /* 标题区域 */
+        .case-header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 25px;
+            border-bottom: 1px solid #e1e8f0;
+        }
+        
+        .case-title {
+            font-size: 28px;
+            font-weight: 700;
+            color: #2c3e50;
+            margin-bottom: 15px;
+            line-height: 1.3;
+        }
+        
+        .case-quote {
+            font-size: 18px;
+            font-style: italic;
+            color: #555;
+            margin-bottom: 10px;
+            padding: 15px 20px;
+            background-color: #f0f7ff;
+            border-radius: 10px;
+            border-left: 4px solid #3498db;
+        }
+        
+        .case-author {
+            text-align: right;
+            color: #7f8c8d;
+            font-size: 16px;
+            margin-top: 10px;
+        }
+        
+        .designer {
+            color: #3498db;
+            font-size: 14px;
+            margin-top: 5px;
+        }
+        
+        /* 搜索框 */
+        .search-container {
+            margin-bottom: 40px;
+            position: relative;
+        }
+        
+        .search-box {
+            width: 100%;
+            padding: 15px 20px;
+            border: 2px solid #e1e8f0;
+            border-radius: 50px;
+            font-size: 16px;
+            outline: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(52, 152, 219, 0.1);
+        }
+        
+        .search-box:focus {
+            border-color: #3498db;
+            box-shadow: 0 4px 16px rgba(52, 152, 219, 0.2);
+        }
+        
+        .search-icon {
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #7f8c8d;
+            font-size: 18px;
+        }
+        
+        /* 词云图 */
+        .wordcloud-section {
+            margin-bottom: 50px;
+            padding: 25px;
+            background-color: #ffffff;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.05);
+            min-height: 400px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .wordcloud-title {
+            font-size: 22px;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #e8f4fc;
+            text-align: center;
+        }
+        
+        #wordcloud {
+            width: 100%;
+            height: 350px;
+            position: relative;
+            text-align: center;
+        }
+        
+        .wordcloud-word {
+            display: inline-block;
+            margin: 5px 10px;
+            padding: 5px 10px;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: absolute;
+            font-weight: 500;
+        }
+        
+        .wordcloud-word:hover {
+            transform: scale(1.1);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* 内容区域 - 居中显示 */
+        .content-section {
+            display: none;
+            padding-bottom: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+        }
+        
+        .content-section.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .section-title {
+            font-size: 24px;
+            color: #2c3e50;
+            margin-bottom: 25px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #3498db;
+            text-align: center;
+        }
+        
+        .subsection {
+            margin-bottom: 20px;
+            background-color: #ffffff;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            max-width: 1000px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .subsection-title {
+            font-size: 18px;
+            color: #3498db;
+            margin-bottom: 15px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .subsection-title i {
+            transition: transform 0.3s ease;
+        }
+        
+        .subsection-title.active i {
+            transform: rotate(180deg);
+        }
+        
+        .subsection-content {
+            display: none;
+            padding-top: 15px;
+            border-top: 1px solid #e1e8f0;
+            color: #555;
+            line-height: 1.7;
+        }
+        
+        .subsection-content.show {
+            display: block;
+        }
+        
+        /* 新时间轴 - 坐标轴形式 */
+        .timeline-axis-container {
+            margin: 40px auto;
+            max-width: 1200px;
+            position: relative;
+            height: 700px;
+            width: 100%;
+            overflow: hidden;
+        }
+        
+        .timeline-axis {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            padding: 0 50px;
+        }
+        
+        .axis-line {
+            position: absolute;
+            left: 50px;
+            right: 50px;
+            top: 50%;
+            height: 4px;
+            background-color: #ddd;
+            transform: translateY(-50%);
+        }
+        
+        .timeline-path {
+            position: absolute;
+            left: 50px;
+            right: 50px;
+            top: 50%;
+            height: 300px;
+            transform: translateY(-50%);
+        }
+        
+        .timeline-event {
+            position: absolute;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.3s ease;
+            z-index: 2;
+            width: 140px;
+            margin-left: -70px;
+        }
+        
+        .timeline-event:hover {
+            transform: scale(1.1);
+        }
+        
+        .event-year {
+            font-size: 14px;
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 5px;
+        }
+        
+        .event-desc {
+            font-size: 12px;
+            color: #7f8c8d;
+            max-width: 140px;
+            line-height: 1.3;
+        }
+        
+        .event-dot {
+            width: 12px;
+            height: 12px;
+            background-color: #3498db;
+            border-radius: 50%;
+            position: absolute;
+            left: 50%;
+            bottom: -25px;
+            transform: translateX(-50%);
+            border: 2px solid white;
+            box-shadow: 0 0 0 3px #3498db;
+        }
+        
+        /* 双语知识库 - 横向选项卡 */
+        .knowledge-tabs {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 25px;
+            border-bottom: 2px solid #e1e8f0;
+            max-width: 1000px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .knowledge-tab {
+            flex: 1;
+            text-align: center;
+            padding: 15px 10px;
+            cursor: pointer;
+            font-size: 16px;
+            color: #7f8c8d;
+            border-bottom: 4px solid transparent;
+            transition: all 0.3s ease;
+            background-color: #f8fafc;
+        }
+        
+        .knowledge-tab:hover {
+            background-color: #e8f4fc;
+            color: #3498db;
+        }
+        
+        .knowledge-tab.active {
+            color: #3498db;
+            border-bottom: 4px solid #3498db;
+            font-weight: 600;
+            background-color: #ffffff;
+        }
+        
+        .knowledge-content {
+            display: none;
+        }
+        
+        .knowledge-content.active {
+            display: block;
+        }
+        
+        /* 双语知识库卡片 */
+        .knowledge-cards {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            max-width: 1000px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .card-container {
+            perspective: 1000px;
+            height: 150px; /* 增加高度以容纳更多内容 */
+            cursor: pointer;
+        }
+        
+        .card {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.8s;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+        
+        .card.flipped {
+            transform: rotateY(180deg);
+        }
+        
+        .card-front, .card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 10px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start; /* 改为从顶部开始对齐 */
+            overflow-y: auto; /* 允许垂直滚动 */
+        }
+        
+        .card-front {
+            background-color: #ffffff;
+            color: #2c3e50;
+            border: 2px solid #e8f4fc;
+            justify-content: center; /* 正面仍然居中 */
+        }
+        
+        .card-back {
+            background-color: #3498db;
+            color: white;
+            transform: rotateY(180deg);
+        }
+        
+        .term {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        
+        .phonetic {
+            font-style: italic;
+            margin-bottom: 10px;
+            color: #f1c40f;
+        }
+        
+        .translation {
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+        
+        .example {
+            font-size: 14px;
+            font-style: italic;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 15px;
+        }
+        
+        /* 模态框 */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal-content {
+            background-color: white;
+            padding: 30px;
+            border-radius: 15px;
+            max-width: 600px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            position: relative;
+        }
+        
+        .modal-title {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #3498db;
+        }
+        
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 24px;
+            color: #7f8c8d;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+        
+        .close-modal:hover {
+            color: #e74c3c;
+        }
+        
+        /* 搜索结果区域 */
+        .search-results {
+            display: none;
+            margin-top: 30px;
+            max-width: 1200px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .search-results.active {
+            display: block;
+        }
+        
+        .search-result-item {
+            background-color: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            border-left: 4px solid #3498db;
+            max-width: 1000px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .result-title {
+            font-size: 18px;
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+        
+        .result-content {
+            color: #555;
+            line-height: 1.6;
+        }
+        
+        .result-context {
+            font-size: 14px;
+            color: #7f8c8d;
+            margin-top: 10px;
+            font-style: italic;
+        }
+        
+        /* 滚动条样式 */
+        .scroll-indicator {
+            position: fixed;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            z-index: 5;
+        }
+        
+        .scroll-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: #3498db;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            cursor: pointer;
+            box-shadow: 0 4px 8px rgba(52, 152, 219, 0.3);
+            transition: all 0.3s ease;
+        }
+        
+        .scroll-btn:hover {
+            background-color: #2980b9;
+            transform: scale(1.1);
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 1024px) {
+            .container {
+                flex-direction: column;
+            }
+            
+            .sidebar {
+                width: 100%;
+                padding: 15px;
+                box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+                flex-direction: row;
+                flex-wrap: wrap;
+            }
+            
+            .nav-section {
+                flex-basis: 50%;
+            }
+            
+            .resources-section {
+                flex-basis: 100%;
+                margin-top: 20px;
+            }
+            
+            .main-content {
+                padding: 20px;
+                max-height: none;
+            }
+            
+            .scroll-indicator {
+                display: none;
+            }
+            
+            .timeline-axis-container {
+                height: 500px;
+            }
+            
+            .subsection {
+                max-width: 100%;
+            }
+            
+            .knowledge-cards {
+                max-width: 100%;
+            }
+            
+            .knowledge-tabs {
+                max-width: 100%;
+            }
+            
+            .card-container {
+                height: 140px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .case-title {
+                font-size: 22px;
+            }
+            
+            .case-quote {
+                font-size: 16px;
+            }
+            
+            .timeline-axis-container {
+                height: 400px;
+            }
+            
+            .knowledge-tabs {
+                flex-direction: column;
+            }
+            
+            .knowledge-tab {
+                margin-bottom: 5px;
+            }
+            
+            .timeline-event {
+                width: 100px;
+                margin-left: -50px;
+            }
+            
+            .event-desc {
+                max-width: 100px;
+                font-size: 10px;
+            }
+            
+            .card-container {
+                height: 130px;
+            }
+            
+            .term {
+                font-size: 18px;
+            }
+            
+            .phonetic, .translation, .example {
+                font-size: 12px;
+            }
+        }
+        
+        .highlight {
+            background-color: rgba(255, 255, 0, 0.3);
+            padding: 2px 4px;
+            border-radius: 3px;
+        }
+        
+        .law-term {
+            color: #3498db;
+            text-decoration: underline;
+            cursor: pointer;
+            font-weight: 500;
+        }
+        
+        /* 时间线影响框 */
+        .impact-box {
+            position: absolute;
+            background-color: white;
+            border: 2px solid #3498db;
+            border-radius: 8px;
+            padding: 15px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            max-width: 300px;
+            z-index: 100;
+        }
+        
+        .impact-box h4 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+        
+        .impact-box p {
+            font-size: 14px;
+            color: #555;
+            line-height: 1.5;
+        }
+        
+        .impact-box strong {
+            color: #2c3e50;
+        }
+        
+        /* 时间线路径 */
+        .timeline-svg {
+            width: 100%;
+            height: 100%;
+        }
+        
+        .timeline-curve {
+            fill: none;
+            stroke: #3498db;
+            stroke-width: 3;
+        }
+        
+        /* NAACP链接样式 */
+        .naacp-link {
+            color: #e74c3c;
+            text-decoration: none;
+            font-weight: 600;
+            border-bottom: 2px dotted #e74c3c;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .naacp-link:hover {
+            color: #c0392b;
+            border-bottom: 2px solid #c0392b;
+            background-color: rgba(231, 76, 60, 0.1);
+            padding: 2px 4px;
+            border-radius: 3px;
+        }
+        
+        /* 术语辨析表格样式 */
+        .analysis-table {
+            margin-top: 10px;
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 12px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 5px;
+            overflow: hidden;
+        }
+        
+        .analysis-table th {
+            background-color: #2980b9;
+            color: white;
+            padding: 6px;
+            text-align: left;
+            font-weight: 600;
+            font-size: 11px;
+        }
+        
+        .analysis-table td {
+            padding: 6px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 11px;
+        }
+        
+        .analysis-table tr:last-child td {
+            border-bottom: none;
+        }
+        
+        .analysis-table tr:hover {
+            background-color: rgba(255, 255, 255, 0.15);
+        }
+        
+        .analysis-title {
+            margin-top: 10px;
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: #f1c40f;
+            font-size: 13px;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            padding-top: 8px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- 左侧导航栏 -->
+        <div class="sidebar">
+            <div class="logo" id="homeLink">
+                <h2>Brown v. Board of Education</h2>
+                <p>案例学习平台</p>
+            </div>
+            
+            <div class="nav-section">
+                <h3>案例内容</h3>
+                <a class="nav-item" data-target="about-design">
+                    <i class="fas fa-palette"></i> 关于设计
+                </a>
+                <a class="nav-item" data-target="background">
+                    <i class="fas fa-book"></i> Background
+                </a>
+                <a class="nav-item" data-target="court-opinion">
+                    <i class="fas fa-gavel"></i> Court Opinion Elements
+                </a>
+                <a class="nav-item" data-target="significance">
+                    <i class="fas fa-star"></i> Significance
+                </a>
+                <a class="nav-item" data-target="timeline">
+                    <i class="fas fa-timeline"></i> 美国种族隔离时间脉络
+                </a>
+                <a class="nav-item" data-target="knowledge-base">
+                    <i class="fas fa-language"></i> Bilingual Knowledge Base
+                </a>
+            </div>
+            
+            <div class="resources-section">
+                <h3>相关资源</h3>
+                <a class="nav-item" href="https://supreme.justia.com/cases/federal/us/347/483/" target="_blank">
+                    <i class="fas fa-external-link-alt"></i> 判决书梳理
+                </a>
+                <a class="nav-item" href="https://www.oyez.org/cases/1940-1955/347us483" target="_blank">
+                    <i class="fas fa-headphones"></i> 案件音频资料
+                </a>
+            </div>
+        </div>
+        
+        <!-- 右侧主内容区域 -->
+        <div class="main-content" id="home-content">
+            <!-- 首页内容 -->
+            <div class="case-header">
+                <h1 class="case-title">BROWN ET AL. V. BOARD OF EDUCATION OF TOPEKA ET AL.</h1>
+                <div class="case-quote">
+                    "We conclude that in the field of public education the doctrine of 'separate but equal' has no place. Separate educational facilities are inherently unequal."
+                </div>
+                <div class="case-author">— Chief Justice Warren</div>
+                <div class="designer">设计者：周晓妍</div>
+            </div>
+            
+            <!-- 搜索框 -->
+            <div class="search-container">
+                <input type="text" class="search-box" id="searchInput" placeholder="搜索案例相关内容...">
+                <div class="search-icon">
+                    <i class="fas fa-search"></i>
+                </div>
+            </div>
+            
+            <!-- 搜索结果区域 -->
+            <div class="search-results" id="searchResults"></div>
+            
+            <!-- 词云图区域 -->
+            <div class="wordcloud-section">
+                <h2 class="wordcloud-title">案例关键词云</h2>
+                <div id="wordcloud"></div>
+            </div>
+        </div>
+        
+        <!-- 关于设计 -->
+        <div id="about-design" class="content-section">
+            <h2 class="section-title">关于设计</h2>
+            
+            <div class="subsection">
+                <div class="subsection-title">
+                    设计工具
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="subsection-content">
+                    ChatGPT, 豆包, deepseek, GitHub
+                </div>
+            </div>
+            
+            <div class="subsection">
+                <div class="subsection-title">
+                    设计过程
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="subsection-content">
+                    <ol>
+                        <li>泛读法庭意见书并借助AI完成案件背景、法庭意见书要素及案件意义的梳理</li>
+                        <li>精读法庭意见书，提取出双语知识库内容，并借助AI补充术语辨析</li>
+                        <li>借助AI提取词云图内容</li>
+                        <li>将文字内容整理成word文档并传给AI，进行代码编写并不断调整</li>
+                        <li>借助Github进行网站部署</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Background -->
+        <div id="background" class="content-section">
+            <h2 class="section-title">Background</h2>
+            
+            <div class="subsection">
+                <div class="subsection-title">
+                    Long-standing tradition of racialism
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="subsection-content">
+                    From slavery through segregation, racial hierarchy had been deeply ingrained in American society, influencing education, politics, and everyday life.
+                </div>
+            </div>
+            
+            <div class="subsection">
+                <div class="subsection-title">
+                    Continuation of the segregation policy after American Civil War
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="subsection-content">
+                    <ol>
+                        <li>After the Civil War → Reconstruction era (1865-1877) → the 13th, 14th, and 15th Amendments abolished slavery and granted voting rights.</li>
+                        <li>After Reconstruction → Passed a series of laws unfavorable to African Americans, such as the <span class="law-term" data-term="grandfather">Grandfather Clause</span> and <span class="law-term" data-term="jimcrow">Jim Crow Laws</span>.</li>
+                    </ol>
+                </div>
+            </div>
+            
+            <div class="subsection">
+                <div class="subsection-title">
+                    Efforts of the NAACP
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="subsection-content">
+                    By the early 1950s, <span class="naacp-link">NAACP</span> was actively challenging segregation laws in public schools, filing lawsuits on behalf of plaintiffs in South Carolina, Virginia, and Delaware.
+                </div>
+            </div>
+        </div>
+        
+        <!-- Court Opinion Elements -->
+        <div id="court-opinion" class="content-section">
+            <h2 class="section-title">Court Opinion Elements</h2>
+            
+            <div class="subsection">
+                <div class="subsection-title">
+                    Facts
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="subsection-content">
+                    The laws of Kansas permitted cities with a population of more than 15,000 to establish racially segregated schools based on race. Based on such legal provisions, the Board of Education of Topeka established segregated public primary and secondary schools.<br><br>
+                    Linda Brown, an African American primary school student in Topeka, Kansas, was rejected from attending the white school near her house. Instead, she had to take a bus every day to commute to a distant black school.
+                </div>
+            </div>
+            
+            <div class="subsection">
+                <div class="subsection-title">
+                    Procedural history
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="subsection-content">
+                    <ul>
+                        <li><strong>In the autumn of 1951,</strong> with the assistance of the NAACP, the girl's father, Oliver Brown, as the first plaintiff, joined forces with more than a dozen other parents to file a class-action lawsuit against the Board of Education of Topeka, demanding that the school district stop its policy of racial segregation.</li>
+                        <li>The federal district courts applied the "separate but equal" doctrine established in Plessy v. Ferguson and denied relief to the plaintiffs.</li>
+                        <li>Those decisions were then appealed to the U.S. Supreme Court, which agreed to hear the consolidated cases.</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="subsection">
+                <div class="subsection-title">
+                    Issue
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="subsection-content">
+                    Whether racial segregation in public education violates the Equal Protection Clause of the Fourteenth Amendment to the United States Constitution, even when the physical facilities and services are "substantially equal" under the doctrine of "separate but equal".
+                </div>
+            </div>
+            
+            <div class="subsection">
+                <div class="subsection-title">
+                    Rule
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="subsection-content">
+                    <ol>
+                        <li>The Equal Protection Clause of the Fourteenth Amendment to the U.S. Constitution: No State shall deny to any person within its jurisdiction the equal protection of the laws.</li>
+                        <li>Precedent rule: The "separate but equal" doctrine established in Plessy v. Ferguson, 163 U.S. 537 — under which equal treatment is accorded if substantially equal facilities are provided to different racial groups, even if such facilities are separate.</li>
+                    </ol>
+                </div>
+            </div>
+            
+            <div class="subsection">
+                <div class="subsection-title">
+                    Holding
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="subsection-content">
+                    Racial segregation in public schools violates the "Equal Protection Clause" of the Fourteenth Amendment. The principle of "separate but equal" does not hold in the field of public education, and segregated educational facilities are essentially unequal.
+                </div>
+            </div>
+            
+            <div class="subsection">
+                <div class="subsection-title">
+                    Reasoning
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="subsection-content">
+                    <ol>
+                        <li><strong>Factual Level:</strong> Racial segregation in public schools results in actual inequality. There are significant gaps in teaching staff, facilities, resources, and other aspects between Black and white schools, which is not "separate but equal."</li>
+                        <li><strong>Psychological Harm:</strong> Mandatory racial segregation causes African American schoolchildren to develop a sense of inferiority, undermines their learning motivation and mental health, and this psychological harm inflicts irreversible deprivation of educational opportunities.</li>
+                        <li><strong>Legal Interpretation:</strong> The core of the Equal Protection Clause of the 14th Amendment to the U.S. Constitution is to ensure that citizens are not subjected to discriminatory treatment based on race. Public education is a fundamental right for citizens' development, and racial segregation directly violates the legislative spirit of this clause.</li>
+                        <li><strong>Precedent Overturning:</strong> The "separate but equal" principle established in the previous case Plessy v. Ferguson is inapplicable in the field of public education. Since it cannot achieve true equality and conflicts with the core value of equal protection under the Constitution, it should be overruled.</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Significance -->
+        <div id="significance" class="content-section">
+            <h2 class="section-title">Significance</h2>
+            
+            <div class="subsection">
+                <div class="subsection-title">
+                    Reshaping the Scope of Constitutional Equal Protection
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="subsection-content">
+                    For the first time, it explicitly established that racial segregation in public education is "inherently unequal," breaking the long-standing constraint of the "separate but equal" doctrine on the Equal Protection Clause, providing direct legal basis for subsequent anti-segregation lawsuits.
+                </div>
+            </div>
+            
+            <div class="subsection">
+                <div class="subsection-title">
+                    Laying Practical and Spiritual Foundations
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="subsection-content">
+                    <ul>
+                        <li>The ruling directly sparked the upsurge of the U.S. Black Civil Rights Movement in the 1950s and 1960s.</li>
+                        <li>It promoted the anti-segregation legislative practices, creating judicial and social conditions for the enactment of landmark legislation such as the <strong>Civil Rights Act of 1964</strong> and the <strong>Voting Rights Act (1965)</strong>.</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="subsection">
+                <div class="subsection-title">
+                    Breaking Segregation Barriers and Promoting Diversity Integration
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="subsection-content">
+                    <ul>
+                        <li>It mandated that states gradually abolish racial segregation in public schools, ending the long-term discriminatory distribution of educational resources (school buildings, faculty, textbooks, etc.) against Black students, advancing the concept of educational equity in the public education system.</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="subsection">
+                <div class="subsection-title">
+                    Reconstructing Social Cognition of Racial Equality
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="subsection-content">
+                    <ul>
+                        <li>It challenged the long-standing racist social structure in the United States, promoting the transformation of "racial equality" from an abstract concept to concrete social practice.</li>
+                        <li>It provided a model for anti-segregation struggles in other fields (such as employment, housing, and public facilities), driving the United States towards a more inclusive society.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 时间线 -->
+        <div id="timeline" class="content-section">
+            <h2 class="section-title">美国种族隔离时间脉络</h2>
+            
+            <div class="timeline-axis-container">
+                <div class="timeline-axis">
+                    <div class="axis-line"></div>
+                    <svg class="timeline-svg" id="timelinePath"></svg>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Bilingual Knowledge Base -->
+        <div id="knowledge-base" class="content-section">
+            <h2 class="section-title">Bilingual Knowledge Base</h2>
+            
+            <!-- 横向选项卡 -->
+            <div class="knowledge-tabs">
+                <div class="knowledge-tab active" data-tab="terminologies">
+                    1. 20 terminologies
+                </div>
+                <div class="knowledge-tab" data-tab="phrases">
+                    2. 10 legal phrases
+                </div>
+                <div class="knowledge-tab" data-tab="patterns">
+                    3. 5 legal sentence patterns
+                </div>
+            </div>
+            
+            <!-- 术语内容 -->
+            <div class="knowledge-content active" id="terminologies-content">
+                <div class="knowledge-cards" id="terminologies-container">
+                    <!-- 术语卡片将通过JavaScript动态生成 -->
+                </div>
+            </div>
+            
+            <!-- 短语内容 -->
+            <div class="knowledge-content" id="phrases-content">
+                <div class="knowledge-cards" id="phrases-container">
+                    <!-- 法律短语卡片将通过JavaScript动态生成 -->
+                </div>
+            </div>
+            
+            <!-- 句型内容 -->
+            <div class="knowledge-content" id="patterns-content">
+                <div class="knowledge-cards" id="patterns-container">
+                    <!-- 句型卡片将通过JavaScript动态生成 -->
+                </div>
+            </div>
+        </div>
+        
+        <!-- 滚动按钮 -->
+        <div class="scroll-indicator">
+            <div class="scroll-btn" id="scrollUp">
+                <i class="fas fa-chevron-up"></i>
+            </div>
+            <div class="scroll-btn" id="scrollDown">
+                <i class="fas fa-chevron-down"></i>
+            </div>
+        </div>
+        
+        <!-- 模态框 -->
+        <div class="modal" id="lawModal">
+            <div class="modal-content">
+                <div class="close-modal" id="closeModal">&times;</div>
+                <h3 class="modal-title" id="modalTitle"></h3>
+                <div id="modalContent"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 词云图数据
+        const wordcloudData = [
+            {word: "segregation", freq: 29},
+            {word: "education", freq: 27},
+            {word: "equal", freq: 25},
+            {word: "schools", freq: 24},
+            {word: "public", freq: 19},
+            {word: "children", freq: 17},
+            {word: "laws", freq: 16},
+            {word: "amendment", freq: 15},
+            {word: "court", freq: 14},
+            {word: "doctrine", freq: 12},
+            {word: "protection", freq: 11},
+            {word: "facilities", freq: 10},
+            {word: "racial", freq: 9},
+            {word: "opportunity", freq: 9},
+            {word: "inferiority", freq: 8},
+            {word: "white", freq: 8},
+            {word: "negro", freq: 8},
+            {word: "argument", freq: 7},
+            {word: "rights", freq: 7},
+            {word: "constitutionality", freq: 5},
+            {word: "majority", freq: 5},
+            {word: "minority", freq: 5},
+            {word: "principle", freq: 5},
+            {word: "justification", freq: 4},
+            {word: "equal protection", freq: 11},
+            {word: "public education", freq: 9},
+            {word: "separate but equal", freq: 8},
+            {word: "racial segregation", freq: 7},
+            {word: "legal effect", freq: 5},
+            {word: "school facilities", freq: 5},
+            {word: "educational opportunities", freq: 5},
+            {word: "compulsory school attendance", freq: 3},
+            {word: "democratic society", freq: 3},
+            {word: "inferiority complex", freq: 3},
+            {word: "mental development", freq: 3},
+            {word: "non-segregated basis", freq: 3},
+            {word: "public schools", freq: 3},
+            {word: "social meaning", freq: 3},
+            {word: "white schools", freq: 3},
+            {word: "basis of race", freq: 2},
+            {word: "class actions", freq: 2},
+            {word: "color line", freq: 2},
+            {word: "feeling of inferiority", freq: 2},
+            {word: "fourteenth amendment", freq: 2},
+            {word: "freedom of choice", freq: 2},
+            {word: "fundamental right", freq: 2}
+        ];
+        
+        // 时间线数据 - 更新版
+        const timelineData = [
+            {year: "1619", event: "非洲黑奴被贩卖至北美殖民地，奴隶制确立", impact: "奠定美国种族压迫的历史根基，成为种族隔离制度的源头", position: 0, trend: -1},
+            {year: "1861-1865", event: "美国南北战争爆发", impact: "北方胜利为废除奴隶制、推动种族平等奠定军事与政治基础", position: 15, trend: 1},
+            {year: "1863", event: "林肯颁布《解放黑人奴隶宣言》", impact: "宣告南方叛乱州黑奴获得自由，打破'黑奴即财产'的法律定性", position: 20, trend: 2},
+            {year: "1865", event: "第13修正案通过", impact: "正式废除奴隶制，从宪法层面终结合法奴隶制度", position: 25, trend: 3},
+            {year: "1868", event: "第14修正案通过", impact: "确立'法律的平等保护'原则，为后续挑战种族隔离提供核心宪法依据", position: 30, trend: 3},
+            {year: "1870", event: "第15修正案通过", impact: "禁止以种族为由剥夺选举权，拓展黑人政治权利边界", position: 35, trend: 3},
+            {year: "1865-1877", event: "重建时期", impact: "联邦政府尝试维护黑人权利，但南方白人抵制不断，为后续隔离政策复辟埋下隐患", position: 40, trend: 1},
+            {year: "1877", event: "“大分离”妥协达成，联邦军队撤出南方", impact: "南方白人重新掌控政权，为种族隔离立法扫清联邦干预障碍", position: 45, trend: -1},
+            {year: "1877", event: "密西西比州通过首项公共设施隔离法案", impact: "吉姆·克劳法正式起步，南方各州随后纷纷效仿，系统性种族隔离法律体系形成", position: 50, trend: -2},
+            {year: "1896", event: "普莱西诉弗格森案判决", impact: "确立'隔离但平等'原则，为吉姆·克劳法提供最高法院判例支持，使其合法存续60余年", position: 60, trend: -3},
+            {year: "1915", event: "吉恩诉美国案判决", impact: "裁定'祖父条款'违宪，打击限制黑人选举权的歧视性规定，但未动摇整体隔离制度", position: 70, trend: -2},
+            {year: "1938", event: "盖恩斯诉加拿大案判决", impact: "首次对'隔离但平等'原则提出挑战，要求州政府为黑人提供实质平等的高等教育资源", position: 75, trend: 0},
+            {year: "1950", event: "斯威特诉培恩特案等判决", impact: "进一步削弱'隔离但平等'原则，确认高等教育中隔离无法实现真正平等", position: 80, trend: 1},
+            {year: "1954", event: "布朗诉托皮卡教育局案判决", impact: "推翻'隔离但平等'原则，宣告公立学校种族隔离违宪，为终结吉姆·克劳法奠定关键判例基础", position: 85, trend: 3},
+            {year: "1957", event: "小石城事件", impact: "标志联邦政府强制推行种族融合，打破南方对布朗案判决的暴力抵制", position: 90, trend: 3},
+            {year: "1964", event: "《民权法案》通过", impact: "明确禁止公共设施、就业、教育等领域的种族隔离，吉姆·克劳法的法律基础被正式废除", position: 95, trend: 4},
+            {year: "1965", event: "《投票权法案》通过", impact: "彻底废除吉姆·克劳法残余的投票歧视条款，建立联邦选举监督机制，扫清种族平等的最后政治障碍", position: 100, trend: 4},
+            {year: "1968", event: "《公平住房法》通过", impact: "禁止住房销售、出租中的种族歧视，填补吉姆·克劳法遗留的住房隔离漏洞，回应'红线政策'等系统性不公", position: 105, trend: 3},
+            {year: "2013", event: "谢尔比县诉霍尔德案判决", impact: "推翻《投票权法案》核心'覆盖条款'，削弱联邦选举监督力度，种族平等进程遭遇阶段性挫折", position: 110, trend: -1}
+        ];
+        
+        // 双语知识库数据 - 包含补充信息
+        const terminologies = [
+            {term: "Amicus curiae", translation: "法庭之友", phonetic: "/əˈmaɪkəs ˈkjʊəri.iː/", example: "By special leave of Court, Assistant Attorney General Rankin argued the cause for the United States on the reargument, as amicus curiae, urging reversal in Nos.1, 2 and 4 and affirmance in No.10.", specialAnalysis: null},
+            {term: "Consolidated opinion", translation: "合并意见书", phonetic: "/kənˈsɒlɪdeɪtɪd əˈpɪnjən/", example: "They are premised on different facts and different local conditions, but a common legal question justifies their consideration together in this consolidated opinion.", specialAnalysis: null},
+            {term: "Motion to Dismiss", translation: "驳回动议", phonetic: "/ˈməʊʃən tuː dɪsˈmɪs/", example: "A. T. Walden were on the Statement as to Jurisdiction and a brief opposing a Motion to Dismiss or Affirm in No. .", specialAnalysis: null},
+            {term: "Reversal", translation: "推翻原判", phonetic: "/rɪˈvɜːsəl/", example: "By special leave of Court, Assistant Attorney General Rankin argued the cause for the United States on the reargument, as amicus curiae, urging reversal in Nos.1,2 and 4 and affirmance in No,10.", specialAnalysis: null},
+            {term: "Affirmance", translation: "维持原判", phonetic: "/əˈfɜːməns/", example: "By special leave of Court, Assistant Attorney General Rankin argued the cause for the United States on the reargument, as amicus curiae, urging reversal in Nos.1,2 and 4 and affirmance in No,10.", specialAnalysis: null},
+            {term: "Petitioners", translation: "请愿人", phonetic: "/pəˈtɪʃənərz/", example: "H. Albert Young, Attorney General of Delaware, argued the cause for petitioners in No. 10 on the original argument and on the reargument.", specialAnalysis: "petitioners"},
+            {term: "Minor", translation: "未成年人", phonetic: "/ˈmaɪnər/", example: "In each of the cases, minors of the Negro race, through their legal representatives, seek the aid of the courts in obtaining admission to the public schools of their community on a nonsegregated basis.", specialAnalysis: null},
+            {term: "Segregation", translation: "种族隔离", phonetic: "/ˌseɡrɪˈɡeɪʃən/", example: "This segregation was alleged to deprive the plaintiffs of the equal protection of the laws under the Fourteenth Amendment.", specialAnalysis: null},
+            {term: "Attorney General", translation: "检察长", phonetic: "/əˈtɜːni ˈdʒenrəl/", example: "With him on the briefs was Harold R. Fatzer, Attorney General.", specialAnalysis: null},
+            {term: "Constitutionality", translation: "合宪性", phonetic: "/ˌkɒnstɪˌtjuːʃəˈnæləti/", example: "With him on the briefs was Harold R. Fatzer, Attorney General.", specialAnalysis: null},
+            {term: "Equal protection", translation: "平等保护", phonetic: "/ˈiːkwəl prəˈtekʃən/", example: "This segregation was alleged to deprive the plaintiffs of the equal protection of the laws under the Fourteenth Amendment.", specialAnalysis: null},
+            {term: "Separate but equal", translation: "隔离但平等", phonetic: "/ˈseprət bʌt ˈiːkwəl/", example: "In each of the cases other than the Delaware case, a three-judge federal district court denied relief to the plaintiffs on the so-called 'separate but equal' doctrine announced by this Court in Plessy v. Ferguson, 163 U.S.537.", specialAnalysis: null},
+            {term: "Supra", translation: "前引，见前文", phonetic: "/ˈsuːprə/", example: "In Sweatt v. Painter, supra, the Court expressly reserved decision on the question whether Plessy v. Ferguson should be held inapplicable to public education.", specialAnalysis: null},
+            {term: "Ratification", translation: "批准", phonetic: "/ˌrætɪfɪˈkeɪʃən/", example: "It covered exhaustively consideration of the Amendment in Congress, ratification by the states, then existing practices in racial segregation, and the views of proponents and opponents of the Amendment.", specialAnalysis: null},
+            {term: "Amendments", translation: "修正案", phonetic: "/əˈmendmənts/", example: "The most avid proponents of the post-War Amendments undoubtedly intended them to remove all legal distinctions among 'all persons born or naturalized in the United States.'", specialAnalysis: null},
+            {term: "Reargument", translation: "再次辩论", phonetic: "/riːˈɑːɡjʊmənt/", example: "Argument was heard in the 1952 Term, and reargument was heard this Term on certain questions propounded by the Court.", specialAnalysis: null},
+            {term: "Class actions", translation: "集体诉讼", phonetic: "/klæs ˈækʃənz/", example: "Because these are class actions, because of the wide applicability of this decision, and because of the great variety of local conditions, the formulation of decrees in these cases presents problems of considerable complexity.", specialAnalysis: null},
+            {term: "Decrees", translation: "救济令", phonetic: "/dɪˈkriːz/", example: "Because these are class actions, because of the wide applicability of this decision, and because of the great variety of local conditions, the formulation of decrees in these cases presents problems of considerable complexity.", specialAnalysis: "decrees"},
+            {term: "Docket", translation: "案卷", phonetic: "/ˈdɒkɪt/", example: "In order that we may have the full assistance of the parties in formulating decrees, the cases will be restored to the docket...", specialAnalysis: null},
+            {term: "Due process", translation: "正当程序", phonetic: "/djuː ˈprəʊses/", example: "This disposition makes unnecessary any discussion whether such segregation also violates the Due Process Clause of the Fourteenth Amendment.", specialAnalysis: null}
+        ];
+        
+        const legalPhrases = [
+            {phrase: "Argue the cause for", translation: "为...作辩护", phonetic: "/ˈɑːɡjuː ðə kɔːz fɔːr/", example: "Robert L. Carter argued the cause for appellants in No.1 on the original argument and on the reargument."},
+            {phrase: "By special leave of Court", translation: "经法院特别许可", phonetic: "/baɪ ˈspeʃəl liːv əv kɔːt/", example: "By special leave of Court, Assistant Attorney General Rankin argued the cause for the United States on the reargument, as amicus curiae, urging reversal in Nos.1, 2 and 4 and affirmance in No.10."},
+            {phrase: "Urge reversal", translation: "主张推翻", phonetic: "/ɜːdʒ rɪˈvɜːsəl/", example: "By special leave of Court, Assistant Attorney General Rankin argued the cause for the United States on the reargument, as amicus curiae, urging reversal in Nos.1, 2 and 4 and affirmance in No.10."},
+            {phrase: "Briefs of amici curiae", translation: "法庭之友意见书", phonetic: "/briːfs əv əˈmaɪsaɪ ˈkjʊəri.iː/", example: "Briefs of amici curiae supporting appellants in No.1 were filed by Shad Polier, Will Maslow and Joseph B. Robison for the American Jewish Congress; by Edwin J. Lukas, Arnold Forster, Arthur Garfield Hays, Frank E. Karelsen, Leonard Haas, Saburo Kido and Theodore Leskes for the American Civil Liberties Union et al."},
+            {phrase: "Deny relief", translation: "驳回救济", phonetic: "/dɪˈnaɪ rɪˈliːf/", example: "In each of the cases other than the Delaware case, a three-judge federal district court denied relief to the plaintiffs on the so-called 'separate but equal' doctrine announced by this Court in Plessy v. Ferguson, 163 U.S.537."},
+            {phrase: "Take jurisdiction", translation: "取得管辖权", phonetic: "/teɪk ˌdʒʊərɪsˈdɪkʃən/", example: "Because of the obvious importance of the question presented, the Court took jurisdiction."},
+            {phrase: "Rule against (the plaintiffs/...)", translation: "做出不利于(原告/...)的判决", phonetic: "/ruːl əˈɡenst/", example: "The effect of this separation on their educational opportunities was well stated by a finding in the Kansas case by a court which nevertheless felt compelled to rule against the Negro plaintiffs."},
+            {phrase: "Compulsory school attendance", translation: "义务教育", phonetic: "/kəmˈpʌlsəri skuːl əˈtendəns/", example: "Compulsory school attendance laws and the great expenditures for education both demonstrate our recognition of the importance of education to our democratic society."},
+            {phrase: "Be deprived of the equal protection of the laws", translation: "被剥夺法律的平等保护权", phonetic: "/biː dɪˈpraɪvd əv ði ˈiːkwəl prəˈtekʃən əv ðə lɔːz/", example: "Therefore, we hold that the plaintiffs and others similarly situated for whom the actions have been brought are, by reason of the segregation complained of, deprived of the equal protection of the laws guaranteed by the Fourteenth Amendment."},
+            {phrase: "Restore to the docket", translation: "恢复至案卷", phonetic: "/rɪˈstɔː tuː ðə ˈdɒkɪt/", example: "In order that we may have the full assistance of the parties in formulating decrees, the cases will be restored to the docket, and the parties are requested to present further argument on Questions 4 and 5 previously propounded by the Court for the reargument this Term."}
+        ];
+        
+        const legalPatterns = [
+            {pattern: "On the brief were [sb.] for appellant/...", translation: "上诉人/...的诉状由[某人]提交", example: "On the briefs were Robert L. Carter, Thurgood Marshall ... (names) for appellants."},
+            {pattern: "This discussion and our own investigation convince us that [conclusion/opinion].", translation: "本院经讨论并自行调查后认定......", example: "This discussion and our own investigation convince us that, although these sources cast some light, it is not enough to resolve the problem with which we are faced."},
+            {pattern: "Any language in [precedent] contrary to this finding is rejected.", translation: "[先例]中任何与该认定相悖的表述均被否决。", example: "Any language in Plessy v. Ferguson contrary to this finding is rejected."},
+            {pattern: "This disposition makes unnecessary any discussion whether [action/issue] also violates [legal provision].", translation: "本院此项处理使我们无须讨论......是否同时违反......", example: "This disposition makes unnecessary any discussion whether such segregation also violates the Due Process Clause of the Fourteenth Amendment."},
+            {pattern: "It is so ordered.", translation: "故判决如上", example: "... It is so ordered."}
+        ];
+        
+        // 法律术语解释数据
+        const lawExplanations = {
+            grandfather: {
+                title: "Grandfather Clause (祖父条款)",
+                content: "The term originated in late 19th-century legislation and constitutional amendments passed by a number of white-dominated state legislatures including Alabama, Georgia, Louisiana, North Carolina, Oklahoma, and Virginia, which created new requirements for literacy tests（读写能力测试）, payment of poll taxes（人头税） and residency and property restrictions to register to vote.<br><br>States in some cases exempted those whose ancestors (e.g., grandfathers) had the right to vote before the American Civil War or as of a particular date from such requirements. The intent and effect of such rules was to prevent former African-American slaves and their descendants from voting but without denying poor and illiterate whites the right to vote.<br><br>In the Guinn v. United States case of 1915, it was ruled unconstitutional by the Supreme Court of the United States."
+            },
+            jimcrow: {
+                title: "Jim Crow Laws (吉姆克劳法)",
+                content: "The Jim Crow laws were state and local laws introduced in the Southern United States in the late 19th and early 20th centuries that enforced racial segregation, 'Jim Crow' being a pejorative (轻蔑的，贬损的) term for an African American.<br><br>In practice, Jim Crow laws mandated racial segregation in all public facilities in the states of the former Confederate States of America and in some others, beginning in the 1870s.<br><br>Separate But Equal: Jim Crow laws were upheld in 1896 in Plessy v. Ferguson, in which the Supreme Court laid out its 'separate but equal' legal doctrine concerning facilities for African Americans, which would stand for the next six decades."
+            }
+        };
+        
+        // 术语辨析表格数据
+        const termAnalysis = {
+            petitioners: {
+                title: "相关术语辨析",
+                table: `
+                    <table class="analysis-table">
+                        <tr>
+                            <th>英文术语</th>
+                            <th>中文释义与适用范围</th>
+                        </tr>
+                        <tr>
+                            <td><strong>Petitioners</strong></td>
+                            <td>请愿人 -- 针对请愿、特殊申请程序</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Appellants</strong></td>
+                            <td>上诉人 -- 针对上诉程序</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Plaintiffs</strong></td>
+                            <td>原告 -- 针对一审诉讼</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Claimants</strong></td>
+                            <td>索赔人 -- 无程序限定，仅指主张权利或索赔的主体</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Complainants</strong></td>
+                            <td>投诉人 -- 多适用于行政投诉、小额诉讼</td>
+                        </tr>
+                    </table>
+                `
+            },
+            decrees: {
+                title: "相关术语辨析",
+                table: `
+                    <table class="analysis-table">
+                        <tr>
+                            <th>英文术语</th>
+                            <th>中文释义与适用范围</th>
+                        </tr>
+                        <tr>
+                            <td><strong>Decree</strong></td>
+                            <td>法院判令，救济令 -- 多适用于衡平法案件（如宪法权利、禁令），为实体性终局性判令</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Judgment</strong></td>
+                            <td>判决 -- 适用于普通法案件（如财产纠纷）</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Order</strong></td>
+                            <td>命令 -- 临时性或程序性指令（如要求提交材料）</td>
+                        </tr>
+                    </table>
+                `
+            }
+        };
+        
+        // 网站内容索引 - 用于搜索功能
+        let contentIndex = [];
+        
+        // 页面加载完成后初始化
+        document.addEventListener('DOMContentLoaded', function() {
+            // 初始化导航
+            initNavigation();
+            
+            // 初始化词云图
+            initWordCloud();
+            
+            // 初始化NAACP链接点击事件
+            initNAACPLinks();
+            
+            // 初始化时间线
+            initTimeline();
+            
+            // 初始化双语知识库
+            initKnowledgeBase();
+            
+            // 初始化搜索功能
+            initSearch();
+            
+            // 初始化滚动按钮
+            initScrollButtons();
+            
+            // 初始化法律术语点击事件
+            initLawTermClicks();
+            
+            // 构建内容索引
+            buildContentIndex();
+            
+            // 设置首页链接
+            document.getElementById('homeLink').addEventListener('click', showHomePage);
+        });
+        
+        // 显示首页
+        function showHomePage() {
+            // 隐藏所有内容区域
+            document.querySelectorAll('.content-section').forEach(section => {
+                section.classList.remove('active');
+                section.style.display = 'none';
+            });
+            
+            // 隐藏搜索结果
+            document.getElementById('searchResults').classList.remove('active');
+            
+            // 显示首页内容
+            document.getElementById('home-content').style.display = 'block';
+            
+            // 更新导航激活状态
+            document.querySelectorAll('.nav-item').forEach(nav => nav.classList.remove('active'));
+        }
+        
+        // 初始化导航
+        function initNavigation() {
+            const navItems = document.querySelectorAll('.nav-item');
+            const contentSections = document.querySelectorAll('.content-section');
+            
+            navItems.forEach(item => {
+                item.addEventListener('click', function() {
+                    const target = this.getAttribute('data-target');
+                    
+                    // 隐藏首页内容
+                    document.getElementById('home-content').style.display = 'none';
+                    
+                    // 隐藏搜索结果
+                    document.getElementById('searchResults').classList.remove('active');
+                    
+                    // 更新导航激活状态
+                    navItems.forEach(nav => nav.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // 显示对应的内容区域
+                    contentSections.forEach(section => {
+                        section.classList.remove('active');
+                        section.style.display = 'none';
+                    });
+                    
+                    const targetSection = document.getElementById(target);
+                    targetSection.style.display = 'block';
+                    setTimeout(() => {
+                        targetSection.classList.add('active');
+                    }, 10);
+                    
+                    // 如果是时间线，重新绘制
+                    if (target === 'timeline') {
+                        setTimeout(() => {
+                            initTimeline();
+                        }, 100);
+                    }
+                    
+                    // 如果是双语知识库，激活第一个选项卡
+                    if (target === 'knowledge-base') {
+                        activateKnowledgeTab('terminologies');
+                    }
+                });
+            });
+        }
+        
+        // 初始化词云图
+        function initWordCloud() {
+            const wordcloudContainer = document.getElementById('wordcloud');
+            wordcloudContainer.innerHTML = '';
+            
+            // 定义颜色数组
+            const colors = ['#3498db', '#2ecc71', '#e74c3c', '#f39c12', '#9b59b6', '#1abc9c', '#d35400', '#c0392b', '#16a085', '#8e44ad'];
+            
+            // 计算最大频率和最小频率
+            const maxFreq = Math.max(...wordcloudData.map(item => item.freq));
+            const minFreq = Math.min(...wordcloudData.map(item => item.freq));
+            
+            // 根据频率计算字体大小范围
+            const minFontSize = 16;
+            const maxFontSize = 60;
+            
+            // 创建词云元素
+            wordcloudData.forEach((item, index) => {
+                // 计算字体大小
+                const fontSize = minFontSize + (item.freq - minFreq) / (maxFreq - minFreq) * (maxFontSize - minFontSize);
+                
+                // 随机位置（在容器范围内）
+                const left = Math.random() * (wordcloudContainer.offsetWidth - 150) + 20;
+                const top = Math.random() * (wordcloudContainer.offsetHeight - 50) + 10;
+                
+                // 随机颜色
+                const colorIndex = index % colors.length;
+                const color = colors[colorIndex];
+                
+                // 创建词元素
+                const wordEl = document.createElement('div');
+                wordEl.className = 'wordcloud-word';
+                wordEl.textContent = item.word;
+                wordEl.style.fontSize = `${fontSize}px`;
+                wordEl.style.color = color;
+                wordEl.style.left = `${left}px`;
+                wordEl.style.top = `${top}px`;
+                wordEl.style.opacity = '0.9';
+                
+                // 添加悬停效果
+                wordEl.addEventListener('mouseenter', function() {
+                    this.style.opacity = '1';
+                    this.style.zIndex = '10';
+                });
+                
+                wordEl.addEventListener('mouseleave', function() {
+                    this.style.opacity = '0.9';
+                    this.style.zIndex = '1';
+                });
+                
+                wordcloudContainer.appendChild(wordEl);
+            });
+            
+            // 添加动态效果 - 轻微浮动
+            const wordElements = document.querySelectorAll('.wordcloud-word');
+            wordElements.forEach((word, index) => {
+                // 设置初始位置
+                let x = parseFloat(word.style.left);
+                let y = parseFloat(word.style.top);
+                let xSpeed = (Math.random() * 0.5 + 0.1) * (Math.random() > 0.5 ? 1 : -1);
+                let ySpeed = (Math.random() * 0.5 + 0.1) * (Math.random() > 0.5 ? 1 : -1);
+                
+                // 动画函数
+                function animateWord() {
+                    // 更新位置
+                    x += xSpeed;
+                    y += ySpeed;
+                    
+                    // 边界检测
+                    const containerWidth = wordcloudContainer.offsetWidth;
+                    const containerHeight = wordcloudContainer.offsetHeight;
+                    const wordWidth = word.offsetWidth;
+                    const wordHeight = word.offsetHeight;
+                    
+                    if (x <= 0 || x >= containerWidth - wordWidth) {
+                        xSpeed = -xSpeed;
+                    }
+                    
+                    if (y <= 0 || y >= containerHeight - wordHeight) {
+                        ySpeed = -ySpeed;
+                    }
+                    
+                    // 应用新位置
+                    word.style.left = `${x}px`;
+                    word.style.top = `${y}px`;
+                    
+                    // 继续动画
+                    requestAnimationFrame(animateWord);
+                }
+                
+                // 延迟启动动画，创建错落有致的效果
+                setTimeout(() => {
+                    animateWord();
+                }, index * 50);
+            });
+        }
+        
+        // 初始化NAACP链接
+        function initNAACPLinks() {
+            // 使用事件委托来处理所有带有naacp-link类的元素
+            document.addEventListener('click', function(e) {
+                if (e.target.classList.contains('naacp-link')) {
+                    e.stopPropagation();
+                    window.open('https://naacp.org/', '_blank');
+                }
+            });
+        }
+        
+        // 初始化时间线
+        function initTimeline() {
+            const timelineContainer = document.querySelector('.timeline-axis-container');
+            const timelinePath = document.getElementById('timelinePath');
+            
+            // 清空时间线
+            document.querySelectorAll('.timeline-event').forEach(el => el.remove());
+            document.querySelectorAll('.impact-box').forEach(el => el.remove());
+            
+            // 设置SVG尺寸
+            const width = timelineContainer.offsetWidth - 100;
+            const height = 300;
+            timelinePath.setAttribute('viewBox', `0 0 ${width} ${height}`);
+            timelinePath.setAttribute('width', '100%');
+            timelinePath.setAttribute('height', '100%');
+            timelinePath.innerHTML = '';
+            
+            // 绘制S形曲线
+            const points = [];
+            
+            // 计算每个点的位置
+            timelineData.forEach((item) => {
+                const x = (item.position / 110) * width;
+                const y = height / 2 - (item.trend * 40); // 调整趋势幅度
+                points.push({x, y});
+            });
+            
+            // 创建平滑的曲线路径
+            let pathData = `M ${points[0].x} ${points[0].y}`;
+            
+            for (let i = 1; i < points.length; i++) {
+                const prevPoint = points[i-1];
+                const currentPoint = points[i];
+                const controlX1 = prevPoint.x + (currentPoint.x - prevPoint.x) / 3;
+                const controlY1 = prevPoint.y;
+                const controlX2 = prevPoint.x + (currentPoint.x - prevPoint.x) * 2 / 3;
+                const controlY2 = currentPoint.y;
+                
+                pathData += ` C ${controlX1} ${controlY1}, ${controlX2} ${controlY2}, ${currentPoint.x} ${currentPoint.y}`;
+            }
+            
+            // 绘制路径
+            const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+            path.setAttribute('d', pathData);
+            path.setAttribute('fill', 'none');
+            path.setAttribute('stroke', '#3498db');
+            path.setAttribute('stroke-width', '3');
+            path.classList.add('timeline-curve');
+            timelinePath.appendChild(path);
+            
+            // 创建事件点
+            timelineData.forEach((item, index) => {
+                const point = points[index];
+                const x = point.x + 50; // 加上左边距
+                const y = point.y + 200; // 调整垂直位置，因为SVG在容器中居中
+                
+                const eventEl = document.createElement('div');
+                eventEl.className = 'timeline-event';
+                eventEl.style.left = `${x}px`;
+                eventEl.style.top = `${y}px`;
+                
+                eventEl.innerHTML = `
+                    <div class="event-year">${item.year}</div>
+                    <div class="event-desc">${item.event}</div>
+                    <div class="event-dot"></div>
+                `;
+                
+                // 添加点击事件显示影响
+                eventEl.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    showTimelineImpact(item.year, item.event, item.impact, x, y);
+                });
+                
+                timelineContainer.appendChild(eventEl);
+            });
+        }
+        
+        // 显示时间线事件影响
+        function showTimelineImpact(year, event, impact, x, y) {
+            // 移除之前的影响框
+            document.querySelectorAll('.impact-box').forEach(el => el.remove());
+            
+            // 创建影响框
+            const impactBox = document.createElement('div');
+            impactBox.className = 'impact-box';
+            impactBox.innerHTML = `
+                <h4>${year} - ${event}</h4>
+                <p><strong>影响：</strong>${impact}</p>
+            `;
+            
+            // 确定位置（避免超出屏幕）
+            let left = x;
+            let top = y - 150;
+            
+            // 如果太靠右，向左移动
+            if (left + 320 > window.innerWidth) {
+                left = x - 320;
+            }
+            
+            // 如果太靠上，向下移动
+            if (top < 50) {
+                top = y + 50;
+            }
+            
+            // 如果太靠下，向上移动
+            if (top + 200 > window.innerHeight) {
+                top = y - 200;
+            }
+            
+            impactBox.style.left = `${left}px`;
+            impactBox.style.top = `${top}px`;
+            
+            document.querySelector('.timeline-axis-container').appendChild(impactBox);
+            
+            // 点击其他地方关闭影响框
+            setTimeout(() => {
+                const closeHandler = function(e) {
+                    if (!impactBox.contains(e.target) && !e.target.closest('.timeline-event')) {
+                        impactBox.remove();
+                        document.removeEventListener('click', closeHandler);
+                    }
+                };
+                document.addEventListener('click', closeHandler);
+            }, 10);
+        }
+        
+        // 初始化双语知识库
+        function initKnowledgeBase() {
+            // 初始化选项卡
+            const knowledgeTabs = document.querySelectorAll('.knowledge-tab');
+            knowledgeTabs.forEach(tab => {
+                tab.addEventListener('click', function() {
+                    const tabId = this.getAttribute('data-tab');
+                    activateKnowledgeTab(tabId);
+                });
+            });
+            
+            // 初始化术语
+            initTerminologies();
+            
+            // 初始化法律短语
+            initLegalPhrases();
+            
+            // 初始化法律句型
+            initLegalPatterns();
+        }
+        
+        // 激活知识库选项卡
+        function activateKnowledgeTab(tabId) {
+            // 更新选项卡激活状态
+            document.querySelectorAll('.knowledge-tab').forEach(tab => tab.classList.remove('active'));
+            document.querySelector(`.knowledge-tab[data-tab="${tabId}"]`).classList.add('active');
+            
+            // 显示对应的内容
+            document.querySelectorAll('.knowledge-content').forEach(content => content.classList.remove('active'));
+            document.getElementById(`${tabId}-content`).classList.add('active');
+        }
+        
+        // 初始化术语
+        function initTerminologies() {
+            const terminologiesContainer = document.getElementById('terminologies-container');
+            terminologiesContainer.innerHTML = '';
+            
+            terminologies.forEach(term => {
+                const cardContainer = document.createElement('div');
+                cardContainer.className = 'card-container';
+                
+                // 构建卡片背面内容 - 包含原有内容和可能有的辨析表格
+                let backContent = `
+                    <div class="term">${term.term}</div>
+                    <div class="phonetic">${term.phonetic}</div>
+                    <div class="translation"><strong>中文释义：</strong>${term.translation}</div>
+                    <div class="example"><strong>例句：</strong>${term.example}</div>
+                `;
+                
+                // 如果术语有特殊分析，添加辨析表格
+                if (term.specialAnalysis && termAnalysis[term.specialAnalysis]) {
+                    backContent += `
+                        <div class="analysis-title">${termAnalysis[term.specialAnalysis].title}</div>
+                        ${termAnalysis[term.specialAnalysis].table}
+                    `;
+                }
+                
+                cardContainer.innerHTML = `
+                    <div class="card">
+                        <div class="card-front">
+                            <div class="term">${term.term}</div>
+                            <div>点击查看详情</div>
+                        </div>
+                        <div class="card-back">
+                            ${backContent}
+                        </div>
+                    </div>
+                `;
+                
+                // 添加点击翻转事件
+                cardContainer.addEventListener('click', function() {
+                    this.querySelector('.card').classList.toggle('flipped');
+                });
+                
+                terminologiesContainer.appendChild(cardContainer);
+            });
+        }
+        
+        // 初始化法律短语
+        function initLegalPhrases() {
+            const phrasesContainer = document.getElementById('phrases-container');
+            phrasesContainer.innerHTML = '';
+            
+            legalPhrases.forEach(phrase => {
+                const cardContainer = document.createElement('div');
+                cardContainer.className = 'card-container';
+                
+                cardContainer.innerHTML = `
+                    <div class="card">
+                        <div class="card-front">
+                            <div class="term">${phrase.phrase}</div>
+                            <div>点击查看详情</div>
+                        </div>
+                        <div class="card-back">
+                            <div class="term">${phrase.phrase}</div>
+                            <div class="phonetic">${phrase.phonetic}</div>
+                            <div class="translation"><strong>中文释义：</strong>${phrase.translation}</div>
+                            <div class="example"><strong>例句：</strong>${phrase.example}</div>
+                        </div>
+                    </div>
+                `;
+                
+                // 添加点击翻转事件
+                cardContainer.addEventListener('click', function() {
+                    this.querySelector('.card').classList.toggle('flipped');
+                });
+                
+                phrasesContainer.appendChild(cardContainer);
+            });
+        }
+        
+        // 初始化法律句型
+        function initLegalPatterns() {
+            const patternsContainer = document.getElementById('patterns-container');
+            patternsContainer.innerHTML = '';
+            
+            legalPatterns.forEach(pattern => {
+                const cardContainer = document.createElement('div');
+                cardContainer.className = 'card-container';
+                
+                cardContainer.innerHTML = `
+                    <div class="card">
+                        <div class="card-front">
+                            <div class="term">${pattern.pattern}</div>
+                            <div>点击查看详情</div>
+                        </div>
+                        <div class="card-back">
+                            <div class="term">${pattern.pattern}</div>
+                            <div class="translation"><strong>中文释义：</strong>${pattern.translation}</div>
+                            <div class="example"><strong>例句：</strong>${pattern.example}</div>
+                        </div>
+                    </div>
+                `;
+                
+                // 添加点击翻转事件
+                cardContainer.addEventListener('click', function() {
+                    this.querySelector('.card').classList.toggle('flipped');
+                });
+                
+                patternsContainer.appendChild(cardContainer);
+            });
+        }
+        
+        // 构建内容索引
+        function buildContentIndex() {
+            contentIndex = [];
+            
+            // 索引所有内容
+            indexSection('about-design', '关于设计');
+            indexSection('background', 'Background');
+            indexSection('court-opinion', 'Court Opinion Elements');
+            indexSection('significance', 'Significance');
+            indexSection('timeline', '美国种族隔离时间脉络');
+            indexSection('knowledge-base', 'Bilingual Knowledge Base');
+            
+            // 索引双语知识库内容
+            terminologies.forEach(term => {
+                contentIndex.push({
+                    id: 'terminologies',
+                    title: term.term,
+                    content: `${term.translation} ${term.example}`,
+                    type: 'terminology'
+                });
+            });
+            
+            legalPhrases.forEach(phrase => {
+                contentIndex.push({
+                    id: 'phrases',
+                    title: phrase.phrase,
+                    content: `${phrase.translation} ${phrase.example}`,
+                    type: 'phrase'
+                });
+            });
+            
+            legalPatterns.forEach(pattern => {
+                contentIndex.push({
+                    id: 'patterns',
+                    title: pattern.pattern,
+                    content: `${pattern.translation} ${pattern.example}`,
+                    type: 'pattern'
+                });
+            });
+        }
+        
+        // 索引章节内容
+        function indexSection(sectionId, sectionTitle) {
+            const section = document.getElementById(sectionId);
+            if (!section) return;
+            
+            // 获取所有文本内容
+            const text = section.textContent || section.innerText;
+            contentIndex.push({
+                id: sectionId,
+                title: sectionTitle,
+                content: text,
+                type: 'section'
+            });
+            
+            // 索引子章节
+            const subsections = section.querySelectorAll('.subsection');
+            subsections.forEach(subsection => {
+                const titleEl = subsection.querySelector('.subsection-title');
+                if (titleEl) {
+                    const title = titleEl.textContent.replace('chevron-down', '').trim();
+                    const content = subsection.textContent || subsection.innerText;
+                    contentIndex.push({
+                        id: sectionId,
+                        title: title,
+                        content: content,
+                        type: 'subsection',
+                        parentTitle: sectionTitle
+                    });
+                }
+            });
+        }
+        
+        // 初始化搜索功能
+        function initSearch() {
+            const searchInput = document.getElementById('searchInput');
+            const searchResults = document.getElementById('searchResults');
+            
+            searchInput.addEventListener('input', function() {
+                const searchTerm = this.value.trim().toLowerCase();
+                
+                // 清空之前的结果
+                searchResults.innerHTML = '';
+                
+                if (searchTerm.length < 2) {
+                    searchResults.classList.remove('active');
+                    return;
+                }
+                
+                // 执行搜索
+                const results = performSiteSearch(searchTerm);
+                
+                if (results.length === 0) {
+                    searchResults.innerHTML = '<div class="search-result-item"><p>未找到相关结果。请尝试其他搜索词。</p></div>';
+                } else {
+                    // 显示搜索结果
+                    results.forEach(result => {
+                        const resultItem = document.createElement('div');
+                        resultItem.className = 'search-result-item';
+                        
+                        let title = result.title;
+                        if (result.parentTitle) {
+                            title = `${result.parentTitle} - ${title}`;
+                        }
+                        
+                        // 高亮搜索词
+                        const highlightedContent = highlightSearchTerm(result.content, searchTerm);
+                        
+                        resultItem.innerHTML = `
+                            <div class="result-title">${title}</div>
+                            <div class="result-content">${highlightedContent}</div>
+                            <div class="result-context">来源: ${result.type === 'terminology' ? '术语' : result.type === 'phrase' ? '法律短语' : result.type === 'pattern' ? '法律句型' : '案例内容'}</div>
+                        `;
+                        
+                        // 添加点击事件
+                        resultItem.addEventListener('click', function() {
+                            navigateToSearchResult(result);
+                        });
+                        
+                        searchResults.appendChild(resultItem);
+                    });
+                }
+                
+                // 隐藏首页内容和其他内容区域
+                document.getElementById('home-content').style.display = 'none';
+                document.querySelectorAll('.content-section').forEach(section => {
+                    section.classList.remove('active');
+                    section.style.display = 'none';
+                });
+                
+                // 显示搜索结果
+                searchResults.classList.add('active');
+                
+                // 更新导航激活状态
+                document.querySelectorAll('.nav-item').forEach(nav => nav.classList.remove('active'));
+            });
+        }
+        
+        // 执行网站搜索
+        function performSiteSearch(searchTerm) {
+            const results = [];
+            
+            contentIndex.forEach(item => {
+                // 检查标题和内容是否包含搜索词
+                const titleMatch = item.title.toLowerCase().includes(searchTerm);
+                const contentMatch = item.content.toLowerCase().includes(searchTerm);
+                
+                if (titleMatch || contentMatch) {
+                    // 计算匹配度（标题匹配权重更高）
+                    let score = 0;
+                    if (titleMatch) score += 10;
+                    if (contentMatch) score += 1;
+                    
+                    results.push({...item, score});
+                }
+            });
+            
+            // 按匹配度排序
+            results.sort((a, b) => b.score - a.score);
+            
+            return results.slice(0, 20); // 返回前20个结果
+        }
+        
+        // 高亮搜索词
+        function highlightSearchTerm(text, term) {
+            const regex = new RegExp(`(${term})`, 'gi');
+            return text.replace(regex, '<span class="highlight">$1</span>').substring(0, 300) + '...';
+        }
+        
+        // 导航到搜索结果
+        function navigateToSearchResult(result) {
+            // 隐藏搜索结果
+            document.getElementById('searchResults').classList.remove('active');
+            
+            // 根据结果类型导航到相应部分
+            if (result.type === 'terminology' || result.type === 'phrase' || result.type === 'pattern') {
+                // 导航到双语知识库
+                document.querySelectorAll('.nav-item').forEach(nav => nav.classList.remove('active'));
+                document.querySelector('.nav-item[data-target="knowledge-base"]').classList.add('active');
+                
+                // 显示双语知识库
+                document.getElementById('home-content').style.display = 'none';
+                document.querySelectorAll('.content-section').forEach(section => {
+                    section.classList.remove('active');
+                    section.style.display = 'none';
+                });
+                
+                const knowledgeBase = document.getElementById('knowledge-base');
+                knowledgeBase.style.display = 'block';
+                setTimeout(() => {
+                    knowledgeBase.classList.add('active');
+                }, 10);
+                
+                // 激活相应的选项卡
+                if (result.type === 'terminology') {
+                    activateKnowledgeTab('terminologies');
+                } else if (result.type === 'phrase') {
+                    activateKnowledgeTab('phrases');
+                } else if (result.type === 'pattern') {
+                    activateKnowledgeTab('patterns');
+                }
+            } else {
+                // 导航到相应的内容部分
+                document.querySelectorAll('.nav-item').forEach(nav => nav.classList.remove('active'));
+                document.querySelector(`.nav-item[data-target="${result.id}"]`).classList.add('active');
+                
+                // 显示对应的内容区域
+                document.getElementById('home-content').style.display = 'none';
+                document.querySelectorAll('.content-section').forEach(section => {
+                    section.classList.remove('active');
+                    section.style.display = 'none';
+                });
+                
+                const targetSection = document.getElementById(result.id);
+                targetSection.style.display = 'block';
+                setTimeout(() => {
+                    targetSection.classList.add('active');
+                }, 10);
+                
+                // 如果是子章节，展开它
+                if (result.type === 'subsection') {
+                    setTimeout(() => {
+                        const subsectionTitles = targetSection.querySelectorAll('.subsection-title');
+                        subsectionTitles.forEach(titleEl => {
+                            if (titleEl.textContent.includes(result.title.split(' ')[0])) {
+                                const content = titleEl.nextElementSibling;
+                                titleEl.classList.add('active');
+                                content.classList.add('show');
+                            }
+                        });
+                    }, 100);
+                }
+            }
+        }
+        
+        // 初始化滚动按钮
+        function initScrollButtons() {
+            const scrollUp = document.getElementById('scrollUp');
+            const scrollDown = document.getElementById('scrollDown');
+            const mainContent = document.querySelector('.main-content');
+            
+            scrollUp.addEventListener('click', function() {
+                mainContent.scrollBy({
+                    top: -300,
+                    behavior: 'smooth'
+                });
+            });
+            
+            scrollDown.addEventListener('click', function() {
+                mainContent.scrollBy({
+                    top: 300,
+                    behavior: 'smooth'
+                });
+            });
+        }
+        
+        // 初始化法律术语点击事件
+        function initLawTermClicks() {
+            // 为法律术语添加点击事件
+            document.addEventListener('click', function(e) {
+                if (e.target.classList.contains('law-term')) {
+                    e.stopPropagation();
+                    const termType = e.target.getAttribute('data-term');
+                    showLawExplanation(termType);
+                }
+            });
+            
+            // 模态框关闭事件
+            document.getElementById('closeModal').addEventListener('click', closeModal);
+            document.getElementById('lawModal').addEventListener('click', function(e) {
+                if (e.target === this) {
+                    closeModal();
+                }
+            });
+            
+            // ESC键关闭模态框
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape') {
+                    closeModal();
+                }
+            });
+        }
+        
+        // 显示法律术语解释
+        function showLawExplanation(termType) {
+            const modal = document.getElementById('lawModal');
+            const modalTitle = document.getElementById('modalTitle');
+            const modalContent = document.getElementById('modalContent');
+            
+            if (lawExplanations[termType]) {
+                modalTitle.textContent = lawExplanations[termType].title;
+                modalContent.innerHTML = lawExplanations[termType].content;
+                modal.style.display = 'flex';
+            }
+        }
+        
+        // 关闭模态框
+        function closeModal() {
+            document.getElementById('lawModal').style.display = 'none';
+        }
+        
+        // 初始化折叠内容
+        document.addEventListener('click', function(e) {
+            if (e.target.classList.contains('subsection-title') || 
+                e.target.closest('.subsection-title')) {
+                const titleEl = e.target.classList.contains('subsection-title') ? 
+                    e.target : e.target.closest('.subsection-title');
+                const content = titleEl.nextElementSibling;
+                const isActive = titleEl.classList.contains('active');
+                
+                // 切换活动状态
+                titleEl.classList.toggle('active');
+                
+                // 显示/隐藏内容
+                if (isActive) {
+                    content.classList.remove('show');
+                } else {
+                    content.classList.add('show');
+                }
+            }
+        });
+    </script>
+</body>
+</html>
